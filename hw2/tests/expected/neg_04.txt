@@ -1,0 +1,2 @@
+error: expected '(' but got 'x' at 1:29
+error: expected '=' but got '>' at 1:31
