@@ -1,0 +1,12 @@
+func main() {
+    var a = 1;
+    a = "s";                           // error: cannot assign value of type string to 'a' of type int (type was inferred
+    var b;
+    b = 1;
+    b = true;                          // error: cannot assign value of type bool to 'b' of type int
+    var c;
+    print(c);                          // error: cannot infer type of 'c'
+    var d;                             // error: cannot infer type of 'd'
+    var e = unknown_fn();              // error: undeclared identifier 'unknown_fn'
+    e = 1;
+}

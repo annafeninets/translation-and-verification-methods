@@ -1,0 +1,18 @@
+func a() -> int {
+    return;                            // error: 'return' without a value
+}
+func b() {
+    return 1;                          // error: void function 'b' cannot return a value
+}
+func c() -> int {
+    return "s";                        // error: return type mismatch
+}
+func d(x: int) -> int {                // error: may finish without returning
+    if (x > 0) { return 1; }
+}
+func e(x: int) -> bool {               // error: may finish without returning
+    while (true) { return true; }
+}
+func ok(x: int) -> int {
+    if (x > 0) { return 1; } else { return 2; }
+}

@@ -1,0 +1,1 @@
+func main() { var b: bool = true && !false; print(b == true); }

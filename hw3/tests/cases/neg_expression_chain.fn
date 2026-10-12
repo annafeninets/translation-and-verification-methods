@@ -1,0 +1,5 @@
+func main() {
+    var y: string = "hello";
+    var z: int = 2;
+    var r=y+1+z; // error: operator '+'
+}

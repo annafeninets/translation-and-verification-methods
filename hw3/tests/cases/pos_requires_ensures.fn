@@ -1,0 +1,6 @@
+func positive(x: int) -> bool requires (x >= 0) ensures (x >= 0) {
+    return x >= 0;
+}
+func main() {
+    if (positive(1)) { print(true); }
+}

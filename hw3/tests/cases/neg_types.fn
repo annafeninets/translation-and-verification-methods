@@ -1,0 +1,18 @@
+func main() {
+    var a: int = "text";               // error: cannot initialize 'a' of type int with a value of type string
+    var b: bool = 1;                   // error: cannot initialize 'b'
+    var c: strng = 1;                  // error: unknown type 'strng'
+    var d: void = 1;                   // error: 'void' is not allowed here
+    var e = 1 + "x";                   // error: operator '+'
+    var f = true * 2;                  // error: operator '*'
+    var g = "a" < "b";                 // error: operator '<'
+    var h = 1 == "a";                  // error: cannot compare
+    var i = 1 && 2;                    // error: operator '&&'
+    var j = -true;                     // error: operator '-'
+    var k = !5;                        // error: operator '!'
+    if (1) { }                         // error: if condition type mismatch: expected bool, got int
+    while ("s") { }                    // error: while condition type mismatch: expected bool, got string
+    a = true;                          // error: cannot assign value of type bool to 'a' of type int
+    main = 1;                          // error: cannot assign to function 'main'
+    var v = print(1);                  // error: void cannot be used as a value
+}

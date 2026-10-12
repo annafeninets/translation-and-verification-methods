@@ -1,0 +1,179 @@
+{
+  "node": "Program",
+  "pos": "1:1",
+  "decls": [
+    {
+      "node": "FuncDecl",
+      "pos": "1:6",
+      "name": "add",
+      "params": [
+        {
+          "node": "Param",
+          "pos": "1:10",
+          "name": "a",
+          "ann": "int",
+          "type": "int",
+          "symbol": {
+            "kind": "param",
+            "declared_at": "1:10",
+            "scope_depth": 1
+          }
+        },
+        {
+          "node": "Param",
+          "pos": "1:18",
+          "name": "b",
+          "ann": "int",
+          "type": "int",
+          "symbol": {
+            "kind": "param",
+            "declared_at": "1:18",
+            "scope_depth": 1
+          }
+        }
+      ],
+      "ret_ann": "int",
+      "body": {
+        "node": "Block",
+        "pos": "1:33",
+        "stmts": [
+          {
+            "node": "Return",
+            "pos": "1:35",
+            "value": {
+              "node": "Binary",
+              "pos": "1:44",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "node": "Ident",
+                "pos": "1:42",
+                "type": "int",
+                "name": "a",
+                "symbol": {
+                  "kind": "param",
+                  "declared_at": "1:10",
+                  "scope_depth": 1
+                }
+              },
+              "right": {
+                "node": "Ident",
+                "pos": "1:46",
+                "type": "int",
+                "name": "b",
+                "symbol": {
+                  "kind": "param",
+                  "declared_at": "1:18",
+                  "scope_depth": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "signature": "func(int, int) -> int",
+      "symbol": {
+        "kind": "func",
+        "declared_at": "1:6",
+        "scope_depth": 0
+      }
+    },
+    {
+      "node": "FuncDecl",
+      "pos": "1:56",
+      "name": "main",
+      "params": [],
+      "ret_ann": null,
+      "body": {
+        "node": "Block",
+        "pos": "1:63",
+        "stmts": [
+          {
+            "node": "VarDecl",
+            "pos": "1:69",
+            "name": "x",
+            "ann": null,
+            "init": {
+              "node": "Call",
+              "pos": "1:73",
+              "type": "int",
+              "callee": {
+                "node": "Ident",
+                "pos": "1:73",
+                "type": "func(int, int) -> int",
+                "name": "add",
+                "symbol": {
+                  "kind": "func",
+                  "declared_at": "1:6",
+                  "scope_depth": 0
+                }
+              },
+              "args": [
+                {
+                  "node": "IntLit",
+                  "pos": "1:77",
+                  "type": "int",
+                  "value": 1
+                },
+                {
+                  "node": "IntLit",
+                  "pos": "1:80",
+                  "type": "int",
+                  "value": 2
+                }
+              ]
+            },
+            "type": "int",
+            "inferred": true,
+            "symbol": {
+              "kind": "var",
+              "declared_at": "1:69",
+              "scope_depth": 1,
+              "inferred": true
+            }
+          },
+          {
+            "node": "ExprStmt",
+            "pos": "1:84",
+            "expr": {
+              "node": "Call",
+              "pos": "1:84",
+              "type": "void",
+              "callee": {
+                "node": "Ident",
+                "pos": "1:84",
+                "type": "func(any) -> void",
+                "name": "print",
+                "symbol": {
+                  "kind": "builtin",
+                  "declared_at": "builtin",
+                  "scope_depth": 0
+                }
+              },
+              "args": [
+                {
+                  "node": "Ident",
+                  "pos": "1:90",
+                  "type": "int",
+                  "name": "x",
+                  "symbol": {
+                    "kind": "var",
+                    "declared_at": "1:69",
+                    "scope_depth": 1,
+                    "inferred": true
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "signature": "func() -> void",
+      "symbol": {
+        "kind": "func",
+        "declared_at": "1:56",
+        "scope_depth": 0
+      }
+    }
+  ]
+}

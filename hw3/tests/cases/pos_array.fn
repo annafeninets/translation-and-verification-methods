@@ -1,0 +1,11 @@
+func first(values: array<int>, i: int) -> int {
+    return values[i];
+}
+func main() {
+    var values: array<int>;
+    values[0] = 10;
+    values[1] = 20;
+    var x: int = values[0] + values[1];
+    print(first(values, 1));
+    print(x);
+}

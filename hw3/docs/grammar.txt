@@ -1,0 +1,18 @@
+# Поддерживаемая грамматика текущего диалекта Funny (EBNF, упрощённо)
+program    = { function | global_var } ;
+function   = "func" IDENT "(" [ params ] ")" [ "->" type ]
+             { "requires" [ "(" ] expr [ ")" ] | "ensures" [ "(" ] expr [ ")" ] } block ;
+params     = param { "," param } ;
+param      = IDENT ":" type ;
+type       = "int" | "bool" | "string" | "void" | "array" "<" type ">" | "func" "(" [ types ] ")" [ "->" type ] ;
+types      = type { "," type } ;
+global_var = var_decl ;
+var_decl   = "var" IDENT [ ":" type ] [ "=" expr ] ";" ;
+block      = "{" { statement } "}" ;
+statement  = var_decl | IDENT "=" expr ";" | IDENT "[" expr "]" "=" expr ";" | expr ";" | if_stmt
+           | while_stmt | "return" [ expr ] ";" | block ;
+if_stmt    = "if" "(" expr ")" block [ "else" (if_stmt | block) ] ;
+while_stmt = "while" "(" expr ")" block ;
+expr       = логические, сравнительные, арифметические операции,
+             унарные "-" и "!", вызовы, индексация, литералы, идентификаторы, скобки ;
+# requires/ensures проверяются на тип bool; их логическое исполнение не моделируется.

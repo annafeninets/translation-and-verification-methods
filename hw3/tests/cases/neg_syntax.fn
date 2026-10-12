@@ -1,0 +1,8 @@
+func f(x) -> int {                     // error: needs a type annotation
+    return x;
+}
+func g() {
+    var a = ;                          // error: expected expression
+    var b = 2
+    var c = 3;                         // error: expected ';'
+}

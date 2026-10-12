@@ -1,0 +1,39 @@
+// positive: basic types, operators, scopes
+var counter: int = 0;
+var greeting = "hi";
+
+func add(a: int, b: int) -> int {
+    return a + b;
+}
+
+func is_even(n: int) -> bool {
+    return n % 2 == 0;
+}
+
+func describe(n: int) -> string {
+    if (is_even(n)) {
+        return "even " + to_string(n);
+    } else if (n < 0) {
+        return "negative";
+    } else {
+        return "odd";
+    }
+}
+
+func main() -> int {
+    var x: int = add(1, 2) * 3;
+    var ok = x > 5 && !is_even(x) || false;
+    var s = greeting + "!";
+    while (x > 0) {
+        x = x - 1;
+        counter = counter + 1;
+    }
+    print(s);
+    print(ok);
+    print(len(s));
+    {
+        var x = "shadow";
+        print(x);
+    }
+    return counter;
+}

@@ -1,0 +1,1 @@
+func f(a: int) -> int { return a; } func main() { f(true); }

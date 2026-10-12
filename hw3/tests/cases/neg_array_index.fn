@@ -1,0 +1,4 @@
+func main() {
+    var values: array<int>;
+    print(values[true]); // error: array index must be int
+}

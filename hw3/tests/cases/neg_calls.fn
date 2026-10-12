@@ -1,0 +1,14 @@
+func add(a: int, b: int) -> int { return a + b; }
+func nothing() {}
+func main() {
+    add(1);                            // error: expects 2 arguments, got 1
+    add(1, 2, 3);                      // error: expects 2 arguments, got 3
+    add(1, "two");                     // error: argument 2
+    add("one", true);                  // error: argument 1 // error: argument 2
+    var n: int = 5;
+    n(1);                              // error: cannot call a value of type int
+    var r: string = add(1, 2);         // error: cannot initialize 'r'
+    var q = nothing() + 1;             // error: void cannot be used as a value
+    print(add(1, 2) + nothing());      // error: void cannot be used as a value
+    print();                           // error: expects 1 argument, got 0
+}

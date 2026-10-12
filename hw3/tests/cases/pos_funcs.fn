@@ -1,0 +1,21 @@
+// positive: recursion, function types, higher-order functions
+func fact(n: int) -> int {
+    if (n <= 1) { return 1; }
+    return n * fact(n - 1);
+}
+
+func apply(f: func(int) -> int, x: int) -> int { return f(x); }
+
+func twice(x: int) -> int { return x * 2; }
+
+func make_check() -> func(int) -> bool { return positive; }
+
+func positive(n: int) -> bool { return n > 0; }
+
+func main() {
+    print(apply(twice, fact(5)));
+    var g: func(int) -> int = twice;
+    var chk = make_check();
+    print(chk(3));
+    print(apply(g, 2) == 4);
+}

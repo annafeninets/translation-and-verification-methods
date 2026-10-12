@@ -1,0 +1,25 @@
+var g: int = 1;
+var g: int = 2;                        // error: redeclaration of 'g'
+func f(a: int, a: int) -> int {        // error: redeclaration of 'a'
+    return a;
+}
+func f() {}                            // error: redeclaration of 'f'
+func main() {
+    var x: int = 1;
+    var x: int = 2;                    // error: redeclaration of 'x'
+    print(y);                          // error: undeclared identifier 'y'
+    print(z);                          // error: used before its declaration
+    var z: int = 3;
+    y = 5;                             // error: undeclared identifier 'y'
+    var w: int = w;                    // error: used before its declaration
+    {
+        var x: int = 5;
+        print(x);
+    }
+    print(q(1));                       // error: undeclared identifier 'q'
+}
+func early() {
+    print(late_global);                // error: used before its declaration
+}
+var late_global: int = 0;
+func shadow() { var print: int = 1; print = 2; }

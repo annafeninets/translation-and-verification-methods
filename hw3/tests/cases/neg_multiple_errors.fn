@@ -1,0 +1,1 @@
+func f() -> int { var x: bool = 1; print(y); return true; }

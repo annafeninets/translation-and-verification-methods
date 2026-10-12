@@ -1,0 +1,1 @@
+func main() { var x: int = 1; { var x: string = "inner"; print(x); } print(x); }
