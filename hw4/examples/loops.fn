@@ -1,0 +1,31 @@
+func sum_to(n: int): int {
+    var s: int = 0;
+    var i: int = 0;
+    var k: int = 4 * 2;
+    while (i <= n) {
+        s = s + i * k;
+        i = i + 1;
+    }
+    return s;
+}
+func gcd(a: int, b: int): int {
+    while (b != 0) {
+        var t: int = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+func fact(n: int): int {
+    var r: int = 1;
+    while (n > 1) { r = r * n; n = n - 1; }
+    return r;
+}
+func collatz(n: int): int {
+    var steps: int = 0;
+    while (n != 1) {
+        if (n % 2 == 0) { n = n / 2; } else { n = 3 * n + 1; }
+        steps = steps + 1;
+    }
+    return steps;
+}

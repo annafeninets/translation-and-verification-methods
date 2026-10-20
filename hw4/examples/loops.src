@@ -1,0 +1,34 @@
+function sum_to(n: int) returns int {
+    let s = 0;
+    let i = 0;
+    let k = 4 * 2;
+    while (i <= n) {
+        s = s + i * k;
+        i = i + 1;
+    }
+    return s;
+}
+
+function gcd(a: int, b: int) returns int {
+    while (b != 0) {
+        let t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+function fact(n: int) returns int {
+    let r = 1;
+    while (n > 1) { r = r * n; n = n - 1; }
+    return r;
+}
+
+function collatz(n: int) returns int {
+    let steps = 0;
+    while (n != 1) {
+        if (n % 2 == 0) { n = n / 2; } else { n = 3 * n + 1; }
+        steps = steps + 1;
+    }
+    return steps;
+}

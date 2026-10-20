@@ -1,0 +1,13 @@
+// константы, алгебраические упрощения, CSE, мёртвый код
+func compute(a: int, b: int): int {
+    var x: int = 2 + 3 * 4;
+    var y: int = a * 1 + 0;
+    var z: int = (a + b) * (a + b);
+    var w: int = (a + b) - (a + b);
+    var dead: int = a * 100;
+    var d: int = a * 2;
+    return x + y + z + w + d;
+}
+func divmod(a: int, b: int): int {
+    return (a / b) * 10 + a % b;
+}

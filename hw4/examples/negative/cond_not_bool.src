@@ -1,0 +1,4 @@
+function f(x: int) returns int {
+    if (x + 1) { return 1; }
+    return 0;
+}

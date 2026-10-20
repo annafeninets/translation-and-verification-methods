@@ -1,0 +1,15 @@
+function fib(n: int) returns int {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+function noop(x: int) {
+    let y = x * 2;
+}
+
+function main(n: int) returns int {
+    noop(n);
+    let a = fib(n);
+    let b = fib(n);
+    return a + b + (3 - 3);
+}
