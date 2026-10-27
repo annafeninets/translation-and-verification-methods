@@ -1,0 +1,13 @@
+func fib(n: int): int {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+func noop(x: int): void {
+    var y: int = x * 2;
+}
+func main(n: int): int {
+    noop(n);
+    var a: int = fib(n);
+    var b: int = fib(n);
+    return a + b + (3 - 3);
+}

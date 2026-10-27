@@ -1,0 +1,14 @@
+// константы, алгебраические упрощения, CSE, мёртвый код
+function compute(a: int, b: int) returns int {
+    let x = 2 + 3 * 4;
+    let y = a * 1 + 0;
+    let z = (a + b) * (a + b);
+    let w = (a + b) - (a + b);
+    let dead = a * 100;
+    let d = a * 2;
+    return x + y + z + w + d;
+}
+
+function divmod(a: int, b: int) returns int {
+    return (a / b) * 10 + a % b;
+}

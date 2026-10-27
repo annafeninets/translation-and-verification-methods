@@ -1,0 +1,18 @@
+[project]
+name = "funny-compiler"
+version = "0.1.0"
+description = "Компилятор языка Funny в байт-код JVM (курс ТВ/DSL)"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+funny = "funny.main:main"
+compile-funny = "funny.main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["funny*"]

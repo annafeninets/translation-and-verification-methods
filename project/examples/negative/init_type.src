@@ -1,0 +1,4 @@
+function f(x: int) returns int {
+    let a: int = true;
+    return a;
+}
