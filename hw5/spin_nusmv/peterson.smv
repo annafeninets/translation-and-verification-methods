@@ -1,0 +1,105 @@
+-- HW5 — Алгоритм Петерсона (NuSMV)
+-- Корректная модель с явным планировщиком (interleaving)
+-- Соответствует Python-варианту `peterson` и peterson.pml
+--
+-- Запуск:
+--   NuSMV peterson.smv
+--   NuSMV -int peterson.smv
+--     go
+--     check_ltlspec
+--     check_ctlspec
+--     show_traces
+--
+-- Опции:
+--   NuSMV -dynamic peterson.smv          # динамическое упорядочение BDD
+--   NuSMV -sat peterson.smv              # SAT-based (если поддерживается)
+
+MODULE main
+
+VAR
+  pc0   : 0..4;          -- 0=idle, 1=L1, 2=L2, 3=wait, 4=CS
+  pc1   : 0..4;
+  flag0 : boolean;
+  flag1 : boolean;
+  turn  : 0..1;
+  run   : 0..1;          -- планировщик: какой процесс делает шаг
+
+DEFINE
+  crit0 := (pc0 = 4);
+  crit1 := (pc1 = 4);
+  try0  := (pc0 >= 1 & pc0 <= 3);
+  try1  := (pc1 >= 1 & pc1 <= 3);
+  wait0 := (pc0 = 3);
+  wait1 := (pc1 = 3);
+
+ASSIGN
+  init(pc0)   := 0;
+  init(pc1)   := 0;
+  init(flag0) := FALSE;
+  init(flag1) := FALSE;
+  init(turn)  := 0;
+  init(run)   := {0,1};          -- недетерминированный выбор первого шага
+
+  -- Планировщик выбирает процесс на каждом шаге
+  next(run) := {0,1};
+
+  -- ---------- Переходы P0 (только когда run = 0) ----------
+  next(pc0) := case
+    run = 0 & pc0 = 0                       : 1;      -- idle → L1
+    run = 0 & pc0 = 1                       : 2;      -- L1 → L2
+    run = 0 & pc0 = 2                       : 3;      -- L2 → wait
+    run = 0 & pc0 = 3 & (!flag1 | turn = 0) : 4;      -- wait → CS
+    run = 0 & pc0 = 4                       : 0;      -- CS → idle
+    TRUE                                    : pc0;    -- иначе (не наш ход или условие не выполнено)
+  esac;
+
+  next(flag0) := case
+    run = 0 & pc0 = 1                       : TRUE;   -- поднимаем флаг
+    run = 0 & pc0 = 4                       : FALSE;  -- опускаем флаг
+    TRUE                                    : flag0;
+  esac;
+
+  -- ---------- Переходы P1 (только когда run = 1) ----------
+  next(pc1) := case
+    run = 1 & pc1 = 0                       : 1;
+    run = 1 & pc1 = 1                       : 2;
+    run = 1 & pc1 = 2                       : 3;
+    run = 1 & pc1 = 3 & (!flag0 | turn = 1) : 4;
+    run = 1 & pc1 = 4                       : 0;
+    TRUE                                    : pc1;
+  esac;
+
+  next(flag1) := case
+    run = 1 & pc1 = 1                       : TRUE;
+    run = 1 & pc1 = 4                       : FALSE;
+    TRUE                                    : flag1;
+  esac;
+
+  -- turn меняется при переходе L2 → wait
+  next(turn) := case
+    run = 0 & pc0 = 2                       : 1;      -- P0 уступает
+    run = 1 & pc1 = 2                       : 0;      -- P1 уступает
+    TRUE                                    : turn;
+  esac;
+
+-- ================================================================
+-- LTL (одинаковые с Spin)
+-- ================================================================
+
+LTLSPEC NAME mutex      := G !(crit0 & crit1);
+LTLSPEC NAME inv_flag0  := G (crit0 -> flag0);
+LTLSPEC NAME inv_flag1  := G (crit1 -> flag1);
+LTLSPEC NAME inv_turn   := G ((crit0 & wait1) -> turn = 0);
+LTLSPEC NAME no_starve0 := G (try0 -> F crit0);
+LTLSPEC NAME no_starve1 := G (try1 -> F crit1);
+
+-- ================================================================
+-- CTL (обязательны для NuSMV)
+-- ================================================================
+
+CTLSPEC NAME c_mutex         := AG !(crit0 & crit1);
+CTLSPEC NAME c_reach0        := EF crit0;
+CTLSPEC NAME c_always_reach0 := AG EF crit0;
+CTLSPEC NAME c_both          := EF (crit0 & crit1);          -- ожидаем FALSE
+CTLSPEC NAME c_response0     := AG (try0 -> AF crit0);
+CTLSPEC NAME c_until         := E [ !crit1 U crit0 ];
