@@ -26,3 +26,5 @@ java -cp "out:runtime/funny-runtime.jar" Driver
 Теги проекта (внутри `project/` или здесь): `t0`, `t1`, `final`.
 
 Подробности — в `project/README.md` и `project/docs/`.
+
+Теги: t0 (после HW3), t1 (после HW4 + прототип проекта), final (полный проект).
